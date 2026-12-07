@@ -116,6 +116,17 @@ h1,h2,h3{color:var(--teal);font-weight:400;line-height:1.1;text-wrap:balance}
 .jintro .stops b{font-size:22px;font-weight:600;color:var(--cream)}
 .jintro .go{margin-top:44px;display:inline-flex;align-items:center;gap:14px;font-size:26px;font-weight:700;padding:20px 34px;border-radius:999px;border:0;background:var(--mint);color:var(--ink);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 .jintro .go:hover{background:#d3ece7}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+.rate{background:var(--card);border-radius:30px;padding:48px 48px 46px;box-shadow:var(--sh)}
+.rate small{font-size:22px;font-weight:700;color:var(--clay)}
+.rate b{display:flex;align-items:baseline;gap:12px;font-family:var(--en);font-weight:500;font-size:120px;color:var(--teal);line-height:1;margin:22px 0 10px}
+.rate b span{font-family:var(--he);font-size:44px;font-weight:300}
+.rate p{font-size:24px;color:var(--body)}
+.covers{background:var(--card);border-radius:30px;padding:36px 40px;box-shadow:var(--sh2)}
+.covers h3{font-size:30px;font-weight:600;margin-bottom:18px}
+.covers ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.covers li{font-size:22px;line-height:1.45;display:flex;gap:14px}
+.covers li::before{content:"";flex:0 0 9px;height:9px;margin-top:12px;border-radius:3px;background:var(--mintd)}
 .trk{display:grid;gap:14px;margin-top:40px}
 .lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
 .lane .who{font-size:21px;font-weight:700;color:var(--mint)}
@@ -813,7 +824,22 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
   <div class="foot"><img src="img/ecocity-logo.svg" alt="ecocity"><span class="n">09</span></div>
 </section>
 
-<!-- 10 NEXT -->
+<!-- 10 MAINTENANCE -->
+<section class="slide sand" data-title="תחזוקה שוטפת" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="head2" style="margin-bottom:56px">
+    <div><div class="kick an"><i></i>אחרי המסירה · תחזוקה שוטפת</div><h2 class="t1 an d1" style="font-size:72px">המערכת ממשיכה לגדול. <em>ואנחנו איתכם.</em></h2></div>
+    <p class="lead an d2">בסוף הפרויקט נבנה צוות ייעודי והיברידי לתחזוקה שוטפת: אנשים שבנו את המערכת ומכירים אותה, וזמינים לפי מה שצריך.</p>
+  </div>
+  <div class="mt">
+    <div class="rate an d2"><small>מפתח/ת</small><b>450<span>₪</span></b><p>לשעת עבודה</p></div>
+    <div class="rate an d3"><small>מעצב/ת</small><b>380<span>₪</span></b><p>לשעת עבודה</p></div>
+    <div class="covers an d4"><h3>מה הצוות עושה</h3><ul><li>תיקון תקלות ועדכוני אבטחה</li><li>שיפורים ופיצ׳רים חדשים לפי הצורך</li><li>עדכוני עיצוב, מסכים ותוכן</li><li>ליווי בפתיחת פרויקטים ובניינים חדשים</li></ul></div>
+  </div>
+  <p class="scnote an d5" style="margin-top:34px">המחירים לא כוללים מע״מ. עלויות שוטפות של אחסון, ענן, SMS ו-AI לפי שימוש, כמו בהצעה.</p>
+  <div class="foot"><img src="img/ecocity-logo.svg" alt="ecocity"><span class="n">10</span></div>
+</section>
+
+<!-- 11 NEXT -->
 <section class="slide dark" data-title="הצעדים הבאים">
   <div class="nx">
     <div><div class="kick an"><i></i>הצעדים הבאים</div><h2 class="an d1">מה צריך <em>כדי לצאת לדרך.</em></h2></div>
@@ -825,7 +851,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
       <li><span class="en">05</span><span><b>פגישת פתיחה</b><span>כ-4 שעות אצלכם, עם כל מי שמעורב</span></span><span class="w">שבוע 1</span></li>
     </ul>
   </div>
-  <div class="foot"><img src="img/ecocity-logo.svg" alt="ecocity"><span class="n">10</span></div>
+  <div class="foot"><img src="img/ecocity-logo.svg" alt="ecocity"><span class="n">11</span></div>
 </section>
 
 </div></div>
@@ -1386,6 +1412,7 @@ function steps(s){
  if(t==='איך עובדים')return Q(s,'.sg').map(e=>[e]);
  if(t==='שלב האפיון'){const c=Q(s,'.sc3>*');return [[c[0]],[c[1],c[2]],[c[3],c[4]],[q(s,'.gotrow'),q(s,'.scnote')]]}
  if(t==='ההצעה')return [...Q(s,'.orow:not(.oh)').map(e=>[e]),[q(s,'.pfoot')]];
+ if(t==='תחזוקה שוטפת')return [...Q(s,'.mt>*').map(e=>[e]),[q(s,'.scnote')]];
  if(t==='הצעדים הבאים')return Q(s,'.need li').map(e=>[e]);
  return [];
 }
